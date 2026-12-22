@@ -24,7 +24,7 @@ Desde la raíz del código descargado, abre PowerShell 7.2 o posterior y entra e
 cd RevisorPr
 docker compose version
 
-$env:PR_REPOSITORIES = "tu-usuario/tu-repo"
+$env:PR_REPOSITORIES = "tu-usuario/tu-repo,tu-usuario/tu-repo-2"
 $env:PR_GITHUB_TOKEN = Read-Host "Token de GitHub" -MaskInput
 
 docker compose up -d --wait ollama
