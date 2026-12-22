@@ -1,0 +1,36 @@
+name: marowarth-pr-reviewer
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - model_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:11434 ollama list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  agente:
+    build: .
+    command: ["${PR_REPOSITORIES:-${PR_REPOSITORY:?Define PR_REPOSITORIES con propietario/repositorio}}"]
+    environment:
+      PR_MODEL: "${PR_MODEL:-qwen2.5-coder:1.5b}"
+      PR_OLLAMA_URL: "http://ollama:11434/"
+    secrets:
+      - github_token
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+secrets:
+  github_token:
+    environment: PR_GITHUB_TOKEN
+
+volumes:
+  model_data:

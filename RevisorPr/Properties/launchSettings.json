@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RevisorPr": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
